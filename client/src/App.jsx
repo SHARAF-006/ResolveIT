@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import TicketForm from "./components/TicketForm";
 import Dashboard from "./pages/Dashboard";
 import Tickets from "./pages/Tickets";
+import KanbanBoard from "./pages/KanbanBoard";
 import useTickets from "./hooks/useTickets";
 import "./App.css";
 
@@ -80,6 +81,11 @@ export default function App() {
                         tickets={visibleTickets}
                         editTicket={editTicket}
                         removeTicket={removeTicket}
+                    />
+                ) : activePage === "Kanban Board" ? (
+                    <KanbanBoard
+                        tickets={tickets}
+                        editTicket={editTicket}
                     />
                 ) : (
                     <section className="panel empty-state">
