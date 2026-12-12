@@ -164,19 +164,19 @@ The backend uses Express and Mongoose for request handling, validation, and data
 
 ### Dashboard
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](Screenshots/DASHBOARD.png)
 
 ### Ticket Management
 
-![Ticket Management](screenshots/tickets.png)
+![Ticket Management](Screenshots/TICKETS.png)
 
 ### Kanban Board
 
-![Kanban Board](screenshots/kanban.png)
+![Kanban Board](Screenshots/KANBAN.png)
 
 ### Dark Mode
 
-![Dark Mode](screenshots/dark-mode.png)
+![Dark Mode](Screenshots/dark-mode.png)
 
 ## Testing and Verification
 
