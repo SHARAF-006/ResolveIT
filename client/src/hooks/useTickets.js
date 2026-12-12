@@ -15,6 +15,7 @@ export default function useTickets() {
         try {
             const data = await ticketService.getTickets();
             setTickets(data);
+            setError(null);
         } catch (err) {
             setError(getErrorMessage(err));
         } finally {
@@ -23,8 +24,23 @@ export default function useTickets() {
     }, []);
 
     useEffect(() => {
-        fetchTickets();
-    }, [fetchTickets]);
+        let isCurrent = true;
+
+        ticketService.getTickets()
+            .then(data => {
+                if (isCurrent) setTickets(data);
+            })
+            .catch(err => {
+                if (isCurrent) setError(getErrorMessage(err));
+            })
+            .finally(() => {
+                if (isCurrent) setLoading(false);
+            });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, []);
 
     const addTicket = async (data) => {
         try {
