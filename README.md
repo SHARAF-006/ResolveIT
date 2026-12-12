@@ -1,56 +1,54 @@
+
 # ResolveIT
 
-ResolveIT is an IT Service Management (ITSM) and ticket-tracking application built with the MERN stack. It helps a support team review incoming issues, manage their priority and status, and track work from creation through resolution.
+ResolveIT is an IT Service Management (ITSM) and ticket-tracking application built using the MERN stack. It helps IT support teams manage, prioritize, track, and resolve technical issues efficiently.
 
-## Project objectives
+## Project Objectives
 
-- Provide a clear overview of support activity and ticket status.
-- Make it straightforward to create and manage IT support tickets.
-- Keep ticket data in MongoDB and share updates across the dashboard, ticket list, and Kanban board.
-- Offer a responsive interface with light and dark themes.
+- Simplify IT support ticket management.
+- Monitor ticket status and priority.
+- Provide a centralized dashboard for support activities.
+- Store and manage ticket data using MongoDB.
+- Provide a responsive and user-friendly interface.
 
 ## Features
 
-- **Dashboard and analytics:** ticket totals and status counts, seven-day ticket activity, status distribution, and recent tickets.
-- **Ticket management:** create tickets, edit their details, and delete them with confirmation.
-- **Search and filters:** search by title, description, or reporter; filter tickets by status, priority, and category.
-- **Status and priority management:** use the application’s defined status and priority values while managing tickets.
-- **Kanban board:** view tickets in Open, In Progress, and Resolved columns; drag tickets between columns or use the status selector.
-- **Light and dark modes:** switch the workspace theme from the sidebar.
-- **Responsive interface:** dashboard, ticket table, forms, and Kanban layout adapt to smaller viewports.
-- **MongoDB persistence:** ticket creation, updates, and deletion use the Express API and Mongoose model.
+- Dashboard with ticket statistics and analytics.
+- Create, edit, and delete support tickets.
+- Search and filter tickets.
+- Priority and status management.
+- Interactive Kanban board.
+- Light and dark modes.
+- Responsive user interface.
+- MongoDB data persistence.
+- REST API integration.
 
-## Technology stack
+## Technology Stack
 
-| Area | Technologies |
-| --- | --- |
-| Frontend | React, Vite, JavaScript, Recharts, Lucide React, Axios, React Hot Toast |
-| Backend | Node.js, Express, Mongoose |
-| Database | MongoDB |
-| Supporting middleware | CORS, Helmet, dotenv |
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Charts | Recharts |
+| Icons | Lucide React |
+| API Integration | Axios |
+| Notifications | React Hot Toast |
+| Middleware | CORS, Helmet, dotenv |
 
-## System architecture
+## System Architecture
 
 ```mermaid
-flowchart LR
-    User[Support team] --> UI[React client]
-    UI --> Pages[Dashboard, Tickets, Kanban Board]
-    Pages --> Hook[useTickets shared state]
-    Hook --> Service[Axios ticket service]
-    Service -->|HTTP /api| API[Express API]
-    API --> Routes[Ticket routes and validation]
-    Routes --> Controllers[Ticket controllers]
-    Controllers --> Model[Mongoose Ticket model]
-    Model --> DB[(MongoDB)]
-    DB --> Model
-    Model --> Controllers
-    Controllers --> API
-    API --> Service
-    Service --> Hook
-    Hook --> Pages
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Axios API Service]
+    C --> D[Express REST API]
+    D --> E[Controllers]
+    E --> F[Mongoose Models]
+    F --> G[(MongoDB Database)]
 ```
 
-## Project structure
+## Project Structure
 
 ```text
 ResolveIT/
@@ -58,144 +56,194 @@ ResolveIT/
 │   ├── public/
 │   └── src/
 │       ├── assets/
-│       ├── components/     # Shared interface elements and ticket form
-│       ├── hooks/          # Shared ticket state and actions
-│       ├── pages/          # Dashboard, Tickets, and Kanban Board
-│       ├── services/       # Axios API client
-│       └── utils/          # Ticket enums, date formatting, and helpers
+│       ├── components/
+│       ├── hooks/
+│       ├── pages/
+│       ├── services/
+│       └── utils/
 ├── server/
-│   ├── config/             # MongoDB connection
-│   ├── controllers/        # Ticket request handlers
-│   ├── middleware/         # Validation and error handling
-│   ├── models/             # Mongoose schemas
-│   ├── routes/             # API endpoint definitions
-│   ├── app.js              # Express app and middleware setup
-│   └── server.js           # Database connection and server startup
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── app.js
+│   └── server.js
+├── screenshots/
+│   ├── dashboard.png
+│   ├── tickets.png
+│   ├── kanban.png
+│   └── dark-mode.png
 └── README.md
 ```
 
 ## Prerequisites
 
-- Node.js and npm
-- MongoDB, either a local instance or a MongoDB service
-- A modern web browser
+- Node.js
+- npm
+- MongoDB or MongoDB Atlas
+- Modern web browser
 
-## Local installation and setup
+## Local Installation and Setup
 
-1. Clone the repository and enter its directory:
+### 1. Clone the repository
 
-   ```bash
-   git clone https://github.com/SHARAF-006/ResolveIT.git
-   cd ResolveIT
-   ```
+```bash
+git clone https://github.com/SHARAF-006/ResolveIT.git
+cd ResolveIT
+```
 
-2. Install frontend dependencies:
+### 2. Install backend dependencies
 
-   ```bash
-   cd client
-   npm install
-   ```
+```bash
+cd server
+npm install
+```
 
-3. Configure the frontend environment as described below.
+### 3. Configure backend environment
 
-4. In a separate terminal, install backend dependencies:
+Create a `.env` file inside the server folder.
 
-   ```bash
-   cd server
-   npm install
-   ```
+```env
+PORT=5000
+CLIENT_URL=http://localhost:5173
+MONGO_URI=your_mongodb_connection_string
+```
 
-5. Configure the backend environment and ensure MongoDB is available.
+Replace the MongoDB connection string with your own credentials.
 
-6. Start the backend from the `server` directory:
+### 4. Start the backend
 
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run dev
+```
 
-   The backend uses port `5000` by default and connects to MongoDB before it starts listening.
+### 5. Install frontend dependencies
 
-7. Start the frontend from the `client` directory:
+Open a new terminal from the project root.
 
-   ```bash
-   npm run dev
-   ```
+```bash
+cd client
+npm install
+```
 
-   Vite serves the client on port `5173` by default. Open `http://localhost:5173` in a browser.
+### 6. Configure frontend environment
 
-## Environment configuration
+Create a `.env` file inside the client folder if a custom API URL is required.
 
-Create local environment files for your setup. These examples contain placeholder values only; replace them with your own local configuration. Do not commit `.env` files or real credentials.
-
-`client/.env`:
-
-```dotenv
+```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-`server/.env`:
+### 7. Start the frontend
 
-```dotenv
-PORT=5000
-CLIENT_URL=http://localhost:5173
-MONGO_URI=<your-mongodb-connection-string>
+```bash
+npm run dev
 ```
 
-`MONGO_URI` is required by the backend. `PORT` and `CLIENT_URL` have development defaults in the application. The Vite client uses the API URL shown above as its development default when `VITE_API_URL` is unset.
+Open the application:
+
+http://localhost:5173
+
+Never commit environment files containing sensitive credentials.
 
 ## REST API
 
-All ticket endpoints are mounted under `/api/tickets`.
-
 | Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/api/health` | Check whether the API is responding. |
-| `GET` | `/api/tickets` | List tickets, newest first. |
-| `POST` | `/api/tickets` | Validate and create a ticket. Returns the created ticket. |
-| `GET` | `/api/tickets/:id` | Retrieve one ticket by its MongoDB ID. |
-| `PATCH` | `/api/tickets/:id` | Validate and update the supplied ticket fields. |
-| `DELETE` | `/api/tickets/:id` | Delete a ticket by ID. |
+|---|---|---|
+| GET | /api/health | Check API health |
+| GET | /api/tickets | Retrieve all tickets |
+| POST | /api/tickets | Create a ticket |
+| GET | /api/tickets/:id | Retrieve a specific ticket |
+| PATCH | /api/tickets/:id | Update a ticket |
+| DELETE | /api/tickets/:id | Delete a ticket |
 
-Ticket responses use a JSON envelope with a `success` property and, where applicable, a `data` property. The list response also includes `count`; deletion returns a success message. Invalid input and ticket IDs return client errors, and a missing ticket returns `404`.
+The backend uses Express and Mongoose for request handling, validation, and database operations.
 
-## Application screenshots
+## Application Screenshots
 
-Screenshots are not included yet. Add images to the repository and replace these placeholders when they are available.
+### Dashboard
 
-| View | Screenshot |
-| --- | --- |
-| Dashboard | _Screenshot to be added_ |
-| Ticket management | _Screenshot to be added_ |
-| Kanban board | _Screenshot to be added_ |
+![Dashboard](screenshots/dashboard.png)
 
-## Testing and verification
+### Ticket Management
 
-Run frontend checks from the repository root:
+![Ticket Management](screenshots/tickets.png)
+
+### Kanban Board
+
+![Kanban Board](screenshots/kanban.png)
+
+### Dark Mode
+
+![Dark Mode](screenshots/dark-mode.png)
+
+## Testing and Verification
+
+The application was manually tested using a local development environment connected to MongoDB Atlas.
+
+| Test Case | Expected Result | Status |
+|---|---|---|
+| Database connection | MongoDB connects successfully | Passed |
+| Ticket creation | New tickets are created | Passed |
+| Data persistence | Tickets remain after refreshing | Passed |
+| Priority filtering | Matching tickets are displayed | Passed |
+| Clear filters | All tickets are displayed | Passed |
+| Status update | Ticket status changes correctly | Passed |
+| Dashboard statistics | Ticket counts update correctly | Passed |
+| Kanban board | Tickets appear under their respective statuses | Passed |
+| Dark mode | Interface switches to dark theme | Passed |
+| Ticket deletion | Deleted ticket disappears and counts update | Passed |
+
+### Frontend Quality Checks
+
+The following commands can be used from the project root:
 
 ```bash
 npm --prefix client run lint
 npm --prefix client run build
 ```
 
-The backend `server/package.json` currently has a placeholder test script that exits with “Error: no test specified”; a backend automated test suite is not configured yet.
+Frontend lint and production build checks passed successfully. The production build completed in 1.47 seconds.
+
+## Code0 AI Usage
+Code0 was used as an AI-assisted development tool during the development of ResolveIT.
+
+| Activity | How Code0 Helped | Independent Verification | Outcome |
+|---|---|---|---|
+| Backend architecture | Reviewed backend structure and MongoDB schema | Verified database connectivity and ticket persistence | Working backend |
+| API integration | Reviewed frontend and backend communication | Tested ticket creation, updates and deletion | Functional API integration |
+| Ticket management | Assisted with ticket management implementation | Manually tested ticket creation, filtering and deletion | Working ticket management |
+| Kanban board | Assisted with Kanban board implementation | Verified ticket status and board display | Functional Kanban board |
+| Code quality | Assisted with identifying and fixing lint issues | Lint check passed successfully | Code quality improvements |
+ 
+AI-generated suggestions were reviewed and application functionality was independently tested in a local development environment.
 
 ## Deployment
 
-No live deployment URLs are configured in the project documentation yet. Add the actual URLs after deployment:
+The application currently runs in a local development environment with MongoDB Atlas.
 
-- **Frontend:** _Deployment URL to be added_
-- **Backend API:** _Deployment URL to be added_
+Public frontend and backend deployment URLs are not currently available.
 
-For production, configure the frontend API URL, backend client origin, port, and MongoDB connection through the deployment platform’s environment settings. Keep secrets out of source control.
+## Known Limitations
 
-## Future enhancements
+- User authentication and authorization are not implemented.
+- Automated backend testing is not configured.
+- Production deployment is not configured.
+- Pagination is not implemented for large ticket collections.
 
-- Add automated frontend and backend tests.
-- Add user accounts, authentication, and role-based permissions.
-- Add pagination and server-side search/filtering for larger ticket collections.
-- Add ticket assignment, comments, and notifications.
-- Add deployment automation and production monitoring.
+## Future Enhancements
+
+- User authentication and role-based access control.
+- Ticket assignment to support engineers.
+- Email notifications.
+- Ticket comments and activity history.
+- Automated frontend and backend testing.
+- Pagination and advanced reporting.
+- Cloud deployment and CI/CD integration.
 
 ## Author
 
-**Mohamed Sharafaras** — author name verified from the repository’s Git commit history.
+**Mohamed Sharafaras**
+
+GitHub: https://github.com/SHARAF-006
